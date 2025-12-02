@@ -28,12 +28,6 @@ export default createRule({
                 const firstParenIndex = findTokenIndex(`(`, tokens, 1);
                 if (firstParenIndex === undefined)
                     return;
-                console.log({
-                    code: sourceCode.getText(node),
-                    tokens: tokens,
-                    right: node.right,
-                    firstParenIndex,
-                });
                 checkSpaces({ context, code: sourceCode, insertSpaces }, tokens, node.right, firstParenIndex);
             },
             ForInStatement(node) {

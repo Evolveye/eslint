@@ -1,12 +1,12 @@
-import { ESLintUtils } from "@typescript-eslint/utils";
-import { messages } from "../utils/CommonData.js";
+import { ESLintUtils } from "@typescript-eslint/utils"
+import { messages } from "../utils/CommonData.js"
 
 export type Options = [`always` | `never`]
 export type MessageIds = keyof typeof messages.messagesForJsx;
 
 const createRule = ESLintUtils.RuleCreator( () => `https://github.com/Evolveye/eslint` )
 
-export default createRule<Options,MessageIds>({
+export default createRule<Options, MessageIds>({
   name: 'space-around-jsx-children',
   meta: {
     type: 'layout',
@@ -18,30 +18,30 @@ export default createRule<Options,MessageIds>({
     messages: messages.messagesForJsx,
   },
 
-  defaultOptions: ['always'],
+  defaultOptions: [ 'always' ],
 
-  create( context, [spacingOption] ) {
-    const insertSpaces = spacingOption === 'always';
+  create( context, [ spacingOption ] ) {
+    const insertSpaces = spacingOption === 'always'
 
     return {
       JSXElement( node ) {
-        const { openingElement, closingElement, children } = node;
+        const { openingElement, closingElement, children } = node
 
         const isInline =
           !openingElement.selfClosing &&
-          openingElement.loc.end.line === closingElement?.loc.start.line;
+          openingElement.loc.end.line === closingElement?.loc.start.line
 
-        if (!isInline || children.length === 0) return;
+        if (!isInline || children.length === 0) return
 
-        const firstChild = children[0];
-        const lastChild = children[children.length - 1];
+        const firstChild = children[ 0 ]
+        const lastChild = children[ children.length - 1 ]
 
-        const sourceCode = context.getSourceCode();
-        const rawFirst = sourceCode.getText( firstChild );
-        const rawLast = sourceCode.getText( lastChild );
+        const sourceCode = context.getSourceCode()
+        const rawFirst = sourceCode.getText( firstChild )
+        const rawLast = sourceCode.getText( lastChild )
 
-        const leftTrimLength = rawFirst.length - rawFirst.trimStart().length;
-        const rightTrimLength = rawLast.length - rawLast.trimEnd().length;
+        const leftTrimLength = rawFirst.length - rawFirst.trimStart().length
+        const rightTrimLength = rawLast.length - rawLast.trimEnd().length
 
         if (insertSpaces) {
           if (leftTrimLength === 0) {
@@ -49,7 +49,7 @@ export default createRule<Options,MessageIds>({
               node: firstChild,
               messageId: 'missingSpaceStart',
               fix: fixer => fixer.insertTextBefore( firstChild, ' ' ),
-            });
+            })
           }
 
           if (rightTrimLength === 0) {
@@ -57,7 +57,7 @@ export default createRule<Options,MessageIds>({
               node: lastChild,
               messageId: 'missingSpaceEnd',
               fix: fixer => fixer.insertTextAfter( lastChild, ' ' ),
-            });
+            })
           }
         } else {
           if (leftTrimLength > 0) {
@@ -65,10 +65,10 @@ export default createRule<Options,MessageIds>({
               node: firstChild,
               messageId: 'undesirableSpaceStart',
               fix: fixer => fixer.removeRange([
-                firstChild.range[0],
-                firstChild.range[0] + leftTrimLength,
+                firstChild.range[ 0 ],
+                firstChild.range[ 0 ] + leftTrimLength,
               ]),
-            });
+            })
           }
 
           if (rightTrimLength > 0) {
@@ -76,13 +76,13 @@ export default createRule<Options,MessageIds>({
               node: lastChild,
               messageId: 'undesirableSpaceEnd',
               fix: fixer => fixer.removeRange([
-                lastChild.range[1] - rightTrimLength,
-                lastChild.range[1],
+                lastChild.range[ 1 ] - rightTrimLength,
+                lastChild.range[ 1 ],
               ]),
-            });
+            })
           }
         }
       },
-    };
+    }
   },
-});
+})

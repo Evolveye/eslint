@@ -4,11 +4,13 @@ This package provides configured eslint rules mostly for me -- Evolveye.
 If you are interested in this code style, or if you want to propose changes -- 
 feel free to [start new discussion](https://github.com/Evolveye/eslint/discussions).
 
+Also, I made some custom rules (just for "more spaces"). You can find them [here](../eslint-plugin-spaces)
+
 
 ```tsx
 declare const React
 
-export type TypeA = { propA: number, propB: number}
+export type TypeA = { propA:number, propB:number }
 export type TypeB = {
   propA: string
   propB: number
@@ -19,7 +21,9 @@ export type TypeB = {
 
 
 class ClassA {}
-class ClassB<T=number> {
+class ClassB<T = number> {
+  #priv = 1
+
   a: T
   b: string = ``
 
@@ -27,17 +31,19 @@ class ClassB<T=number> {
     const b:number | null = (1 + 2) + 3
     const c = [ 1 ]
 
+    console.log({ b, c })
+
     this.a = a
   }
   method1( a:T, { propA }:TypeA ): void {}
   method2({ c }) {}
   method3 = a => {}
-  method4 = (a = 1) => {}
+  method4 = (a = 1) => this.#priv + a
 }
 
 
 
-const something = []
+const something = [] as any[] // eslint-disable-line @typescript-eslint/no-explicit-any
 const obj = {
   fnExp1() {},
   fnExp2<T>( a:T ) {},
@@ -73,8 +79,11 @@ obj.fnExp3( 1 ).fnExp2({ a:1 })
 
 
 
-switch (true) {
-  case true: 1
+switch (true as null | boolean) {
+  case true:
+    break
+  case false:
+    break
   default: 2
 }
 
@@ -117,14 +126,3 @@ const instanceA = new ClassA()
 const instanceB = new ClassB<number>( 1 )
 const instanceC = new obj.fnExp2( 1 )
 ```
-
-
-
-## Preconfigured babel and react
-
-
-I wanted to create one module that could set all dependencies by itself.
-And this is it! This config is setting up the JSX and the Babel parser for JavaScript classes
-(private fields, static fields, arrow methods).
-
-Also, I made some custom rules. You can find them [here](../eslint-plugin-spaces)

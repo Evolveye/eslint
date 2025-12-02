@@ -26,7 +26,9 @@ export default createRule({
         return {
             NewExpression(node) {
                 const tokens = sourceCode.getTokens(node);
-                const firstParenIndex = node.callee?.type === `MemberExpression`
+                if (node.callee.type === `ClassExpression`)
+                    return;
+                const firstParenIndex = node.callee.type === `MemberExpression`
                     ? findTokenIndex(`(`, tokens, tokens.indexOf(sourceCode.getTokenAfter(node.callee)))
                     : findTokenIndex(`(`, tokens, 1);
                 if (firstParenIndex === undefined)

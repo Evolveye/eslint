@@ -15,5 +15,5 @@ export const messages = {
         missingSpaceEnd: `Missing space before tag close`,
         undesirableSpaceStart: `Undesirable space after tag open`,
         undesirableSpaceEnd: `Undesirable space before tag close`,
-    }
+    },
 };

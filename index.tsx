@@ -1,6 +1,6 @@
 declare const React
 
-export type TypeA = { propA: number, propB: number}
+export type TypeA = { propA:number, propB:number }
 export type TypeB = {
   propA: string
   propB: number
@@ -11,7 +11,7 @@ export type TypeB = {
 
 
 class ClassA {}
-class ClassB<T=number> {
+class ClassB<T = number> {
   a: T
   b: string = ``
 

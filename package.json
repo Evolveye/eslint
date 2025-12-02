@@ -1,6 +1,6 @@
 {
   "name": "eslint",
-  "version": "1.0.1",
+  "version": "2.0.0-beta.0",
   "description": "My Eslint workspace",
   "main": "index.js",
   "author": "Paweł Stolarski",
@@ -14,7 +14,7 @@
     "url": "https://github.com/Evolveye/eslint/issues"
   },
   "devDependencies": {
-    "eslint": "^7.20.0",
+    "eslint": "^9.24.0",
     "eslint-config-eye": "file:eslint-config-eye",
     "eslint-plugin-spaces": "file:eslint-plugin-spaces"
   }
