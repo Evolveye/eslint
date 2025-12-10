@@ -8,9 +8,9 @@ Also, I made some custom rules (just for "more spaces"). You can find them [here
 
 
 ```tsx
-declare const React
-
-export type TypeA = { propA:number, propB:number }
+// Sadly "@stylistic/key-spacing" singleLine config conflicts with "@stylistic/type-annotation-spacing"
+// export type TypeA = { propA:number, propB:number }
+export type TypeA = { propA: number, propB: number }
 export type TypeB = {
   propA: string
   propB: number
@@ -35,6 +35,7 @@ class ClassB<T = number> {
 
     this.a = a
   }
+
   method1( a:T, { propA }:TypeA ): void {}
   method2({ c }) {}
   method3 = a => {}
@@ -42,8 +43,9 @@ class ClassB<T = number> {
 }
 
 
-
+const typed:string = ``
 const something = [] as any[] // eslint-disable-line @typescript-eslint/no-explicit-any
+const objInline = { a:1, b:`abc`, d:true }
 const obj = {
   fnExp1() {},
   fnExp2<T>( a:T ) {},
@@ -52,7 +54,7 @@ const obj = {
 
 
 
-const arrow_params = ({ abc },  a) => true
+const arrow_params = ({ abc }, a) => true
 const arrow_obj = ([ abc ]) => true
 const arrow_empty = () => true
 const arrow_var = a => true
@@ -62,9 +64,9 @@ const arrow = (a, b) =>
 
 
 function * fnGen( a, b, { c } ) {}
-function fnObj({ c }): void {}
-function fnArr([ a ]) {}
-function fn( a, b, { c } ) {}
+function fnObj({ c }:Record<string, number>): void {}
+function fnArr([ a ]:number[]) {}
+function fn( a:number, b, { c } ): void {}
 function fnNothing() {}
 
 
@@ -99,7 +101,7 @@ while (false);
 
 
 
-const jsx = (
+const jsx = ( // @ts-ignore
   <article>
     <span about="" accessKey="" aria-activedescendant="" />
     123
@@ -125,4 +127,9 @@ function Component() {
 const instanceA = new ClassA()
 const instanceB = new ClassB<number>( 1 )
 const instanceC = new obj.fnExp2( 1 )
+const closingManager = new class {
+  getIndex( index:number ) {
+    return index
+  }
+}
 ```

@@ -18,7 +18,6 @@ export default defineConfig([
     languageOptions: {
       parser: tsparser,
       parserOptions: {
-        // tsconfigRootDir: import.meta.url,
         ecmaVersion: 12,
         sourceType: `module`,
         ecmaFeatures: {
@@ -37,8 +36,10 @@ export default defineConfig([
     },
     rules: {
       // #region @stylistic
+      "@stylistic/arrow-spacing":                           [ `error`, { before:true, after:true } ],
       "@stylistic/quotes":                                  [ `error`, `backtick` ],
       "@stylistic/jsx-quotes":                              [ `error`, `prefer-double` ],
+      "@stylistic/no-extra-semi":                           [ `error` ],
       "@stylistic/object-curly-spacing":                    [ `error`, `always` ],
       "@stylistic/type-generic-spacing":                    [ `error` ],
       "@stylistic/space-infix-ops":                         [ `error` ],
@@ -61,7 +62,7 @@ export default defineConfig([
       ],
 
       "@stylistic/keyword-spacing": [ `error`, { before:true, after:true } ],
-      "@stylistic/key-spacing": [
+      "@stylistic-js/key-spacing": [
         `error`, {
           singleLine: { beforeColon:false, afterColon:false }, // Conflicts with "@stylistic/type-annotation-spacing"
           multiLine: { beforeColon:false, afterColon:true, mode:`minimum` },
@@ -76,7 +77,6 @@ export default defineConfig([
             colon: { before:false, after:false },
             parameter: { before:false, after:false },
             variable: { before:false, after:false },
-            arrow: { before:true, after:true },
             property: { before:false, after:true },
             returnType: { before:false, after:true },
           },
@@ -186,6 +186,7 @@ export default defineConfig([
   },
   {
     ...sonarjs.configs.recommended,
+    files: [ `**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.mjs`, `**/*.mts` ],
     rules: {
       // #region SonarJS
       ...sonarjs.configs.recommended.rules,
@@ -207,6 +208,7 @@ export default defineConfig([
       "sonarjs/empty-string-repetition": `off`,
       "sonarjs/no-nested-functions": [ `error`, { threshold:6 } ],
       "sonarjs/no-unused-vars": `off`,
+      "sonarjs/no-use-of-empty-return-value": `off`,
       // #endregion
     },
   },

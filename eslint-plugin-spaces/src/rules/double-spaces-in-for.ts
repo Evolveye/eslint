@@ -19,23 +19,23 @@ export default createRule<Options, MessageIds>({
     messages: messages.messagesForSemi,
   },
 
-  defaultOptions: [ 'always' ],
+  defaultOptions: [ `always` ],
 
   create( context ) {
     return {
       ForStatement( node ) {
         const loopCode = context.sourceCode.getText( node )
         const tokens = context.sourceCode.getTokens( node )
-        const semi1Index = findTokenIndex( ';', tokens, 2, Infinity )
+        const semi1Index = findTokenIndex( `;`, tokens, 2, Infinity )
 
         if (semi1Index === undefined) return
 
         const semi1 = tokens[ semi1Index ]
         const tokenAfterSemi1 = context.sourceCode.getTokenAfter( semi1 )
-        if (!tokenAfterSemi1 || tokenAfterSemi1.value === ';') return
+        if (!tokenAfterSemi1 || tokenAfterSemi1.value === `;`) return
 
         const semi2 = context.sourceCode.getTokenAfter( semi1, {
-          filter: tok => tok.value === ';',
+          filter: tok => tok.value === `;`,
         } )
         if (!semi2) return
 
@@ -50,10 +50,10 @@ export default createRule<Options, MessageIds>({
               start: semi1.loc.end,
               end: tokenAfterSemi1.loc.start,
             },
-            messageId: 'missingSpaceAfterFirstSemi',
+            messageId: `missingSpaceAfterFirstSemi`,
             fix: fixer => fixer.insertTextAfterRange(
               semi1.range,
-              ' '.repeat( 2 - spacesAfterSemi1 ),
+              ` `.repeat( 2 - spacesAfterSemi1 ),
             ),
           })
         }
@@ -67,10 +67,10 @@ export default createRule<Options, MessageIds>({
               start: semi2.loc.end,
               end: tokenAfterSemi2.loc.start,
             },
-            messageId: 'missingSpaceAfterSecondSemi',
+            messageId: `missingSpaceAfterSecondSemi`,
             fix: fixer => fixer.insertTextAfterRange(
               semi2.range,
-              ' '.repeat( 2 - spacesAfterSemi2 ),
+              ` `.repeat( 2 - spacesAfterSemi2 ),
             ),
           })
         }
