@@ -1,6 +1,12 @@
-declare const React
+// @ts-nocheck
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
-export type TypeA = { propA:number, propB:number }
+
+declare const React:any // eslint-disable-line @typescript-eslint/no-explicit-any
+
+// Sadly "@stylistic/key-spacing" singleLine config conflicts with "@stylistic/type-annotation-spacing"
+// export type TypeA = { propA:number, propB:number }
+export type TypeA = { propA: number, propB: number }
 export type TypeB = {
   propA: string
   propB: number
@@ -12,6 +18,8 @@ export type TypeB = {
 
 class ClassA {}
 class ClassB<T = number> {
+  #priv = 1
+
   a: T
   b: string = ``
 
@@ -19,17 +27,21 @@ class ClassB<T = number> {
     const b:number | null = (1 + 2) + 3
     const c = [ 1 ]
 
+    console.log({ b, c })
+
     this.a = a
   }
+
   method1( a:T, { propA }:TypeA ): void {}
   method2({ c }) {}
   method3 = a => {}
-  method4 = (a = 1) => {}
+  method4 = (a = 1) => this.#priv + a
 }
 
 
-
-const something = []
+const typed:string = ``
+const something = [] as any[] // eslint-disable-line @typescript-eslint/no-explicit-any
+const objInline = { a:1, b:`abc`, d:true }
 const obj = {
   fnExp1() {},
   fnExp2<T>( a:T ) {},
@@ -38,7 +50,7 @@ const obj = {
 
 
 
-const arrow_params = ({ abc },  a) => true
+const arrow_params = ({ abc }, a) => true
 const arrow_obj = ([ abc ]) => true
 const arrow_empty = () => true
 const arrow_var = a => true
@@ -48,9 +60,9 @@ const arrow = (a, b) =>
 
 
 function * fnGen( a, b, { c } ) {}
-function fnObj({ c }): void {}
-function fnArr([ a ]) {}
-function fn( a, b, { c } ) {}
+function fnObj({ c }:Record<string, number>): void {}
+function fnArr([ a ]:number[]) {}
+function fn( a:number, b, { c } ): void {}
 function fnNothing() {}
 
 
@@ -65,8 +77,11 @@ obj.fnExp3( 1 ).fnExp2({ a:1 })
 
 
 
-switch (true) {
-  case true: 1
+switch (true as null | boolean) {
+  case true:
+    break
+  case false:
+    break
   default: 2
 }
 
@@ -82,7 +97,7 @@ while (false);
 
 
 
-const jsx = (
+const jsx = ( // @ts-ignore
   <article>
     <span about="" accessKey="" aria-activedescendant="" />
     123
@@ -108,3 +123,8 @@ function Component() {
 const instanceA = new ClassA()
 const instanceB = new ClassB<number>( 1 )
 const instanceC = new obj.fnExp2( 1 )
+const closingManager = new class {
+  getIndex( index:number ) {
+    return index
+  }
+}

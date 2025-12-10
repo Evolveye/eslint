@@ -74,6 +74,7 @@ export default defineConfig([
           before: false,
           after: true,
           overrides: {
+            arrow: { before:true, after:true },
             colon: { before:false, after:false },
             parameter: { before:false, after:false },
             variable: { before:false, after:false },
