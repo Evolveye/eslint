@@ -2,10 +2,9 @@
 import eyeSpaces from "eslint-plugin-spaces"
 import sonarjs from "eslint-plugin-sonarjs"
 import eslintPluginReact from "eslint-plugin-react"
-// @ts-ignore
 import eslintPluginImport from "eslint-plugin-import"
 import { defineConfig } from "eslint/config"
-import { ESLint } from "eslint"
+import { ESLint, Linter } from "eslint"
 import tsparser from "@typescript-eslint/parser"
 import eslintPluginTs from '@typescript-eslint/eslint-plugin'
 import eslintPluginStylisticJs from "@stylistic/eslint-plugin-js"
@@ -33,6 +32,12 @@ export default defineConfig([
       "@react": eslintPluginReact,
       "@typescript-eslint": eslintPluginTs as unknown as ESLint.Plugin,
       "@eye": eyeSpaces as unknown as ESLint.Plugin,
+    },
+    settings: {
+      "import/resolver": {
+        typescript: true,
+        node: true,
+      },
     },
     rules: {
       // #region @stylistic
@@ -186,11 +191,13 @@ export default defineConfig([
     },
   },
   {
-    ...sonarjs.configs.recommended,
     files: [ `**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.mjs`, `**/*.mts` ],
+    plugins: {
+      sonarjs,
+    },
     rules: {
       // #region SonarJS
-      ...sonarjs.configs.recommended.rules,
+      ...(sonarjs.configs!.recommended as Linter.Config).rules,
       "sonarjs/todo-tag": `off`,
       "sonarjs/arguments-usage": [ `error` ],
       "sonarjs/array-constructor": [ `error` ],

@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-eye",
-  "version": "2.0.0-beta.25",
+  "version": "2.0.3",
   "description": "Evolveye's Eslint config",
   "author": "Paweł Stolarski",
   "license": "ISC",
@@ -32,19 +32,24 @@
     "publish": "tsc && npm publish"
   },
   "dependencies": {
+    "@eslint/config-array": "^0.23.2",
     "@stylistic/eslint-plugin": "^5.6.1",
     "@stylistic/eslint-plugin-js": "^4.2.0",
     "@typescript-eslint/eslint-plugin": "^8.30.1",
     "@typescript-eslint/parser": "^8.30.1",
-    "eslint": "^9.24.0",
-    "eslint-plugin-import": "^2.31.0",
+    "eslint": "^9.39.3",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-sonarjs": "^3.0.2",
+    "eslint-plugin-sonarjs": "^4.0.0",
     "eslint-plugin-spaces": "^2.0.0-beta.1",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.30.1"
   },
   "devDependencies": {
     "eslint-config-eye": "file:"
+  },
+  "overrides": {
+    "minimatch": "^10.2.2"
   }
 }
