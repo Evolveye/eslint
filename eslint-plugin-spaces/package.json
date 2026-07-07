@@ -1,6 +1,6 @@
 {
 	"name": "eslint-plugin-spaces",
-	"version": "2.0.2",
+	"version": "2.1.1",
 	"description": "Plugin to Eslint which add more spaces options",
 	"author": "Paweł Stolarski",
 	"license": "ISC",
@@ -38,8 +38,5 @@
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.30.1",
 		"vitest": "^3.1.1"
-	},
-  "overrides": {
-    "minimatch": "^10.2.2"
-  }
+	}
 }

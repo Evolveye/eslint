@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-eye",
-  "version": "2.0.3",
+  "version": "2.1.1",
   "description": "Evolveye's Eslint config",
   "author": "Paweł Stolarski",
   "license": "ISC",
@@ -48,8 +48,5 @@
   },
   "devDependencies": {
     "eslint-config-eye": "file:"
-  },
-  "overrides": {
-    "minimatch": "^10.2.2"
   }
 }
