@@ -1,135 +1,92 @@
-# Let's respect our eyes -- eslint code style config
+# eslint-config-eye
 
-This package provides configured eslint rules mostly for me -- Evolveye.
-If you are interested in this code style, or if you want to propose changes -- 
-feel free to [start new discussion](https://github.com/Evolveye/eslint/discussions).
+My code style as a ready ESLint config for JavaScript, TypeScript and React. The idea: let's respect our eyes, so the code gets more space where it helps reading.
 
-Also, I made some custom rules (just for "more spaces"). You can find them [here](../eslint-plugin-spaces)
+It formats the code too, so I use it without a separate formatter.
 
+## Usage
+
+```sh
+npm i -D eslint-config-eye
+```
+
+```js
+// eslint.config.mjs
+import eyeConfig from "eslint-config-eye"
+
+export default eyeConfig
+```
+
+```sh
+npx eslint --fix .
+```
+
+To add your own settings:
+
+```js
+// eslint.config.mjs
+import eyeConfig from "eslint-config-eye"
+import { defineConfig } from "eslint/config"
+
+export default defineConfig([
+  eyeConfig,
+  {
+    ignores: [ `dist/**` ],
+  },
+])
+```
+
+**ESLint version:** 9 (tested with 9.39.5). ESLint is a dependency of this package, so you do not install it yourself. ESLint 10 is not supported yet.
+
+## What it sets up
+
+- **Files:** `.js`, `.mjs`, `.ts`, `.mts` and `.tsx`
+- **Formatting:** 2-space indent, no semicolons, backtick strings, trailing commas in multi-line lists
+- **Spacing:** my own rules from [`eslint-plugin-spaces`](https://github.com/Evolveye/eslint/tree/master/eslint-plugin-spaces)
+- **Code quality:** the recommended SonarJS rules, with the ones I do not find useful turned off
+- **TypeScript, React and imports:** selected rules, for example no explicit `any` and sorted imports
+
+## The style in short
 
 ```tsx
-// Sadly "@stylistic/key-spacing" singleLine config conflicts with "@stylistic/type-annotation-spacing"
-// export type TypeA = { propA:number, propB:number }
 export type TypeA = { propA: number, propB: number }
-export type TypeB = {
-  propA: string
-  propB: number
 
-  func: (arg:string) => number
-}
-
-
-
-class ClassA {}
 class ClassB<T = number> {
   #priv = 1
 
-  a: T
-  b: string = ``
-
   constructor( a:T ) {
-    const b:number | null = (1 + 2) + 3
-    const c = [ 1 ]
-
-    console.log({ b, c })
-
-    this.a = a
+    console.log({ a })
   }
 
-  method1( a:T, { propA }:TypeA ): void {}
-  method2({ c }) {}
-  method3 = a => {}
-  method4 = (a = 1) => this.#priv + a
+  method( a:T, { propA }:TypeA ): void {}
+  arrow = (a = 1) => this.#priv + a
 }
 
+const list = [ 1, 2, 3 ]
+const inline = { a:1, b:`abc`, d:true }
 
-const typed:string = ``
-const something = [] as any[] // eslint-disable-line @typescript-eslint/no-explicit-any
-const objInline = { a:1, b:`abc`, d:true }
-const obj = {
-  fnExp1() {},
-  fnExp2<T>( a:T ) {},
-  fnExp3: a => obj,
-}
-
-
-
-const arrow_params = ({ abc }, a) => true
-const arrow_obj = ([ abc ]) => true
-const arrow_empty = () => true
-const arrow_var = a => true
-const arrow = (a, b) =>
-  obj.fnExp3( 123 ) ?? true
-
-
-
-function * fnGen( a, b, { c } ) {}
-function fnObj({ c }:Record<string, number>): void {}
-function fnArr([ a ]:number[]) {}
 function fn( a:number, b, { c } ): void {}
-function fnNothing() {}
-
-
+function fnObj({ c }:Record<string, number>): void {}
 
 fnObj({ c:3 })
-fnArr([ 3 ])
 fn( 1, 2, { c:3 } )
-fnNothing()
-fn( 1, 2, something[ 2 ] )
-obj.fnExp2( 123 )
-obj.fnExp3( 1 ).fnExp2({ a:1 })
 
-
-
-switch (true as null | boolean) {
-  case true:
-    break
-  case false:
-    break
-  default: 2
-}
-
-if (something[ 0 ]) { /* */ }
-if (!arrow( 1, 2 )) { /* */ }
+if (list[ 0 ]) { /* */ }
 
 for (const value of [ 1, 2, 3 ]);
-for (const prop in {});
 for (let i = 0;  i < 1;  ++i);
-for (let i;  (i = /reg/.exec( `` )););
 
-while (false);
-
-
-
-const jsx = ( // @ts-ignore
+const jsx = (
   <article>
-    <span about="" accessKey="" aria-activedescendant="" />
-    123
-    <span
-      about=""
-      accessKey=""
-      aria-activedescendant=""
-      children="abc"
-    />
     <span>abc {123} def</span>
-    <span>abc</span>
   </article>
 )
-
-function Component() {
-  return (
-    <p>text</p>
-  )
-}
-
-
-
-const instanceA = new ClassA()
-const instanceB = new ClassB<number>( 1 )
-const instanceC = new obj.fnExp2( 1 )
-const closingManager = new class {
-  getIndex( index:number ) {
-    return index
-  }
-}
 ```
+
+The file [`syntaxTest.tsx`](https://github.com/Evolveye/eslint/blob/master/eslint-config-eye/syntaxTest.tsx) shows more cases.
+
+Want to propose a change? [Start a discussion](https://github.com/Evolveye/eslint/discussions).
+
+## License
+
+ISC
